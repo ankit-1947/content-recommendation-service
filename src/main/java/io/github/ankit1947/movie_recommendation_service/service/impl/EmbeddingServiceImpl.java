@@ -1,7 +1,6 @@
 package io.github.ankit1947.movie_recommendation_service.service.impl;
 
 import io.github.ankit1947.movie_recommendation_service.client.EmbeddingClient;
-import io.github.ankit1947.movie_recommendation_service.model.Content;
 import io.github.ankit1947.movie_recommendation_service.service.EmbeddingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

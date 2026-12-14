@@ -2,6 +2,7 @@ package io.github.ankit1947.movie_recommendation_service.controller;
 
 import io.github.ankit1947.movie_recommendation_service.model.Content;
 import io.github.ankit1947.movie_recommendation_service.service.ContentManagementService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,11 +19,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/contents")
 public class ContentManagementController {
-	private final ContentManagementService contentManagementService;
 
-	public ContentManagementController(ContentManagementService contentManagementService) {
-		this.contentManagementService = contentManagementService;
-	}
+	@Autowired
+	private  ContentManagementService contentManagementService;
+
+
 
 	@PostMapping
 	public ResponseEntity<Content> addContent(@RequestBody Content content) {
