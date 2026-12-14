@@ -1,0 +1,22 @@
+package io.github.ankit1947.movie_recommendation_service.client.impl;
+
+
+import io.github.ankit1947.movie_recommendation_service.client.QdrantClient;
+import io.github.ankit1947.movie_recommendation_service.model.QdrantUpsertRequest;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+
+@Component
+public class QdrantClientImpl implements QdrantClient {
+
+    private final RestClient restClient;
+
+    public QdrantClientImpl() {
+        this.restClient = RestClient.builder().baseUrl("http://localhost:6333").build();
+    }
+
+    @Override
+    public void upsert(QdrantUpsertRequest request) {
+        restClient.put().uri("/collections/contents/points?wait=true").body(request).retrieve().toBodilessEntity();
+    }
+}
