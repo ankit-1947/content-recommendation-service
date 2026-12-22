@@ -34,7 +34,7 @@ class RecommendationControllerTest {
 		result.setId(1L);
 		result.setScore(0.95);
 		result.setPayload(content);
-		when(recommendationService.searchContent("thought-provoking science fiction"))
+		when(recommendationService.searchContent("contents_cosine", List.of(0.1, 0.2, 0.3)))
 				.thenReturn(List.of(result));
 
 		mockMvc.perform(get("/recommendations/search")
@@ -45,6 +45,6 @@ class RecommendationControllerTest {
 				.andExpect(jsonPath("$[0].payload.title").value("Arrival"))
 				.andExpect(jsonPath("$[0].payload.genres[0]").value("Science Fiction"));
 
-		verify(recommendationService).searchContent("thought-provoking science fiction");
+		verify(recommendationService).searchContent("contents_cosine", List.of(0.1, 0.2, 0.3));
 	}
 }

@@ -18,14 +18,14 @@ public class QdrantClientImpl implements QdrantClient {
     }
 
     @Override
-    public void upsert(QdrantUpsertRequest request) {
-        restClient.put().uri("/collections/contents/points?wait=true").body(request).retrieve().toBodilessEntity();
+    public void upsert(String collectionName, QdrantUpsertRequest request) {
+        restClient.put().uri("/collections/" + collectionName + "/points?wait=true").body(request).retrieve().toBodilessEntity();
     }
 
     @Override
-    public QdrantSearchResponse search(QdrantSearchRequest request) {
+    public QdrantSearchResponse search(String collectionName, QdrantSearchRequest request) {
         return restClient.post()
-                .uri("/collections/contents/points/query")
+                .uri("/collections/" + collectionName + "/points/query")
                 .body(request)
                 .retrieve()
                 .body(QdrantSearchResponse.class);

@@ -25,7 +25,11 @@ public class ContentRepositoryImpl implements ContentRepository {
 
         QdrantUpsertRequest upsertRequest = new QdrantUpsertRequest();
         upsertRequest.setPoints(List.of(point));
-        qdrantClient.upsert(upsertRequest);
+
+        qdrantClient.upsert("contents_cosine", upsertRequest);
+        qdrantClient.upsert("contents_dot", upsertRequest);
+        qdrantClient.upsert("contents_euclidean", upsertRequest);
+
         return content;
     }
 

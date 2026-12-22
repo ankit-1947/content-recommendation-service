@@ -8,6 +8,8 @@ public interface ContentManagementService {
 
 	Content addContent(Content content);
 
+	void loadFile();
+
 	List<Content> getAllContent();
 
 	Content getContentById(Long id);

@@ -23,8 +23,6 @@ public class ContentManagementController {
 	@Autowired
 	private  ContentManagementService contentManagementService;
 
-
-
 	@PostMapping
 	public ResponseEntity<Content> addContent(@RequestBody Content content) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(contentManagementService.addContent(content));
@@ -50,4 +48,12 @@ public class ContentManagementController {
 		contentManagementService.deleteContent(id);
 		return ResponseEntity.noContent().build();
 	}
+
+	@PostMapping("/loadFile")
+	public ResponseEntity<String> loadFile() {
+		contentManagementService.loadFile();
+		return ResponseEntity.status(HttpStatus.OK).body("Content loaded successfully");
+	}
+
+
 }
